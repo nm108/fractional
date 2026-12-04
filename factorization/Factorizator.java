@@ -19,10 +19,10 @@ public class Factorizator {
 
 	// state.
 
+	/* Invariant: product of all divisors multiplied equals val. */
+	private final List<BigInteger> divisors = new LinkedList<BigInteger>();
 	private final BigInteger val;
 	private final boolean useThreshold; // for checking if our number is prime, and perhaps for other uses.
-	private final List<BigInteger> divisors = new LinkedList<BigInteger>();
-
 	private boolean debugMode = false;
 
 	// constructor methods.
@@ -126,11 +126,10 @@ public class Factorizator {
 	 * @return List of Divisors for number val.
 	 */
 	public List<BigInteger> getClonedDivisorsList() {
-		final boolean cutBounds = true;
 		final List<BigInteger> result = new LinkedList<BigInteger>();
 
 		for (BigInteger divisor : divisors) {
-			if ((divisor.equals(val) || divisor.equals(BigInteger.ONE)) && cutBounds) {
+			if (divisor.equals(BigInteger.ONE)) {
 				continue;
 			}
 			result.add(new BigInteger(divisor.toString()));
@@ -168,6 +167,7 @@ public class Factorizator {
 					if (debugMode) {
 						System.out.println(val + " is prime number");
 					}
+					divisors.add(val);
 					return;
 				}
 			} else {
@@ -187,7 +187,10 @@ public class Factorizator {
 				&& n.compareTo(limit) <= 0; total = total.multiply(n), n = findLeastDivisor(val.divide(total))) {
 			divisors.add(n);
 		}
-
+		
+		if (divisors.isEmpty()) {
+			divisors.add(val);
+		}
 	}
 
 	private BigInteger getTotal() {
