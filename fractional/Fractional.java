@@ -123,14 +123,8 @@ public class Fractional {
 		Factorizator fn = new Factorizator(numerator.abs());
 		Factorizator fd = new Factorizator(denominator.abs());
 				
-		List<BigInteger> fndivisors = fn.getClonedDivisorsList();
-		if (fndivisors.isEmpty()) {
-			fndivisors.add(numerator.abs());
-		}
+		List<BigInteger> fndivisors = fn.getClonedDivisorsList();		
 		List<BigInteger> fddivisors = fd.getClonedDivisorsList();
-		if (fddivisors.isEmpty()) {
-			fddivisors.add(denominator.abs());
-		}
 		
 		BigInteger newNumerator = BigInteger.ONE;
 		BigInteger newDenominator = BigInteger.ONE;
