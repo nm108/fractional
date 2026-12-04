@@ -1,0 +1,18 @@
+package fractional;
+
+import java.math.BigInteger;
+
+public class FractionalEntryPoint {
+
+	// entry point.
+	public static void main(String[] args) {
+			Fractional f1 = new Fractional(new BigInteger("1"), new BigInteger("6"));
+			Fractional f2 = new Fractional(new BigInteger("2"), new BigInteger("4"));
+			Fractional f3 = new Fractional(new BigInteger("4"), new BigInteger("3")); 
+			System.out.println("f1: "+f1+";\nf2: "+f2+";\nf3: "+f3);
+			Fractional fa1 = f1.subtract(f2);
+			Fractional fa2 = fa1.divide(f3);
+			Fractional fa3 = fa2.power(2);
+			System.out.println("fa1: "+fa1+";\nfa2: "+fa2+";\nfa3: "+fa3);
+	}
+}
