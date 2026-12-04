@@ -50,6 +50,7 @@ public class Factorizator {
 		if (!rest.equals(BigInteger.ONE) && (!rest.equals(val))) {
 			divisors.add(rest);
 		}
+		
 	}
 
 	/**
@@ -128,12 +129,9 @@ public class Factorizator {
 	public List<BigInteger> getClonedDivisorsList() {
 		final List<BigInteger> result = new LinkedList<BigInteger>();
 
-		for (BigInteger divisor : divisors) {
-			if (divisor.equals(BigInteger.ONE)) {
-				continue;
-			}
+		for (final BigInteger divisor : divisors) {
 			result.add(new BigInteger(divisor.toString()));
-		}
+		}		
 		
 		return result;
 	}
