@@ -68,6 +68,24 @@ public class Fractional {
 		return result;
 	}
 	
+	public Fractional multiply(final Fractional f) {
+		if (denominator.equals(BigInteger.ZERO)) {
+			throw new RuntimeException();
+		};		
+		
+		BigInteger n = numerator.multiply(f.numerator);
+		BigInteger d = denominator.multiply(f.denominator);
+		
+		Fractional result = new Fractional(n,d);
+		result.reduce();
+		
+		return result;
+	}
+	
+	public Fractional divide(final Fractional f) {
+		return multiply(new Fractional(f.denominator, f.numerator));
+	}
+	
 	private void reduce() {
 		if (denominator.equals(BigInteger.ZERO)) {
 			throw new RuntimeException();
@@ -152,11 +170,11 @@ public class Fractional {
 	
 	public static void main(String[] args) {
 		Fractional f1 = new Fractional(new BigInteger("1"), new BigInteger("6"));
-		Fractional f2 = new Fractional(new BigInteger("1"), new BigInteger("4"));
-		Fractional f3 = new Fractional(new BigInteger("2"), new BigInteger("3")); 
+		Fractional f2 = new Fractional(new BigInteger("5"), new BigInteger("4"));
+		Fractional f3 = new Fractional(new BigInteger("4"), new BigInteger("36")); 
 		System.out.println("f1: "+f1+";\nf2: "+f2+";\nf3: "+f3);
 		Fractional fa1 = f1.subtract(f2);
-		Fractional fa2 = fa1.add(f3);
+		Fractional fa2 = fa1.divide(f3);
 		System.out.println("fa1: "+fa1+";\nfa2: "+fa2);
 	}
 	
