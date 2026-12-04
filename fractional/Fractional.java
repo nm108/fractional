@@ -16,6 +16,8 @@ public class Fractional {
 		
 		this.numerator = numerator;
 		this.denominator = denominator;
+		
+		reduce();
 	}
 
 	public BigInteger getNumerator() {
