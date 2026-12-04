@@ -6,7 +6,7 @@ public class FactorizationEntryPoint {
 
 	// entry point.
 	public static void main(String[] args) {
-		final BigInteger num = new BigInteger(""+108*127);
+		final BigInteger num = new BigInteger(""+17);
 		final Factorizator f = new Factorizator(num);
 		
 		System.out.println("For number: " + f.getVal());
