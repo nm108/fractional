@@ -10,6 +10,10 @@ public class Fractional {
 	private BigInteger denominator;
 	
 	public Fractional(final BigInteger numerator, final BigInteger denominator) {
+		if (denominator.equals(BigInteger.ZERO)) {
+			throw new RuntimeException();
+		};
+		
 		this.numerator = numerator;
 		this.denominator = denominator;
 	}
@@ -31,6 +35,10 @@ public class Fractional {
 	}
 	
 	public Fractional add(final Fractional f) {
+		if (denominator.equals(BigInteger.ZERO)) {
+			throw new RuntimeException();
+		};
+		
 		BigInteger d = denominator.multiply(f.denominator);  
 		BigInteger n1 = denominator.multiply(f.numerator);
 		BigInteger n2 = f.denominator.multiply(numerator);
@@ -43,48 +51,98 @@ public class Fractional {
 		return result;
 	}
 	
-	private void reduce() {
-		Factorizator fn = new Factorizator(numerator);
-		Factorizator fd = new Factorizator(denominator);
+	public Fractional subtract(final Fractional f) {
+		if (denominator.equals(BigInteger.ZERO)) {
+			throw new RuntimeException();
+		};		
 		
+		BigInteger d = denominator.multiply(f.denominator);  
+		BigInteger n1 = f.denominator.multiply(numerator);
+		BigInteger n2 = denominator.multiply(f.numerator);
+		
+		BigInteger num = n1.subtract(n2);
+		
+		Fractional result = new Fractional(num, d);
+		result.reduce();
+		
+		return result;
+	}
+	
+	private void reduce() {
+		if (denominator.equals(BigInteger.ZERO)) {
+			throw new RuntimeException();
+		};
+		
+		if (numerator.equals(BigInteger.ZERO)) {
+			denominator = BigInteger.ONE;
+			return;
+		}
+		
+//		System.out.println("n: "+numerator+"; d: "+denominator);
+		
+		BigInteger multiplier = BigInteger.ONE;
+		if (numerator.compareTo(BigInteger.ZERO) < 0) {
+			multiplier = multiplier.multiply(new BigInteger("-1"));
+		}
+		if (denominator.compareTo(BigInteger.ZERO) < 0) {
+			multiplier = multiplier.multiply(new BigInteger("-1"));
+		}
+				
+		Factorizator fn = new Factorizator(numerator.abs());
+		Factorizator fd = new Factorizator(denominator.abs());
+				
 		List<BigInteger> fndivisors = fn.getClonedDivisorsList();
+		if (fndivisors.isEmpty()) {
+			fndivisors.add(numerator.abs());
+		}
 		List<BigInteger> fddivisors = fd.getClonedDivisorsList();
+		if (fddivisors.isEmpty()) {
+			fddivisors.add(denominator.abs());
+		}
 		
 		BigInteger newNumerator = BigInteger.ONE;
 		BigInteger newDenominator = BigInteger.ONE;
+
+//		System.out.println(fndivisors);
 		
 		while ((!fndivisors.isEmpty())  && (!fddivisors.isEmpty())) {
 			BigInteger in = fndivisors.getFirst();
 			BigInteger id = fddivisors.getFirst();
 		
 			if (in.equals(id)) {
-				System.out.println("equal: "+in);
+//				System.out.println("equal: "+in);
 				fndivisors.removeFirst();
 				fddivisors.removeFirst();
 			} else if (in.compareTo(id) < 0) {
-				System.out.println("in: "+in);
-				newNumerator = newNumerator.multiply(in);				
+//				System.out.println("in: "+in);
+				newNumerator = newNumerator.multiply(in);
 				in = fndivisors.removeFirst();
 			} else {
-				System.out.println("id: "+id);
+//				System.out.println("id: "+id);
 				newDenominator = newDenominator.multiply(id);
-				id = fddivisors.removeFirst();				
+				id = fddivisors.removeFirst();
 			}
-			System.out.println(" fnd="+fndivisors);
-			System.out.println(" fdd="+fddivisors);
 		}
 		
+//		System.out.println(fndivisors);
+		
 		for (final BigInteger i : fndivisors) {
-			System.out.println("i1="+i);
+//			System.out.println("#1:"+i);
 			newNumerator = newNumerator.multiply(i);
 		}
 		for (final BigInteger i : fddivisors) {
-			System.out.println("i2="+i);
+//			System.out.println("#2:"+i);
 			newDenominator = newDenominator.multiply(i);
 		}
 		
+//		System.out.println("multiplier="+multiplier);
+		
+//		System.out.println(toString());
+		
 		numerator = newNumerator;
+		numerator = numerator.multiply(multiplier);
 		denominator = newDenominator;
+		
 	}
 	
 	
@@ -93,13 +151,13 @@ public class Fractional {
 	}
 	
 	public static void main(String[] args) {
-		Fractional f1 = new Fractional(BigInteger.TWO, new BigInteger("36"));
-		Fractional f2 = new Fractional(BigInteger.ONE, new BigInteger("7"));
-		Fractional fa = f1.add(f2);
-		fa = fa.add(f2);
-		
-		System.out.println("f1: "+f1+";\nf2: "+f2+";\nfa: "+fa);
-		
+		Fractional f1 = new Fractional(new BigInteger("1"), new BigInteger("6"));
+		Fractional f2 = new Fractional(new BigInteger("1"), new BigInteger("4"));
+		Fractional f3 = new Fractional(new BigInteger("2"), new BigInteger("3")); 
+		System.out.println("f1: "+f1+";\nf2: "+f2+";\nf3: "+f3);
+		Fractional fa1 = f1.subtract(f2);
+		Fractional fa2 = fa1.add(f3);
+		System.out.println("fa1: "+fa1+";\nfa2: "+fa2);
 	}
 	
 }
