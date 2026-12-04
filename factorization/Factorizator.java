@@ -19,7 +19,8 @@ public class Factorizator {
 
 	// state.
 
-	/* Invariant: product of all divisors multiplied equals val. */
+	/* Invariant: between methods execution, product of all divisors multiplied equals val. */
+	/* Invariant: between methods execution, divisors list is not empty. */
 	private final List<BigInteger> divisors = new LinkedList<BigInteger>();
 	private final BigInteger val;
 	private final boolean useThreshold; // for checking if our number is prime, and perhaps for other uses.
