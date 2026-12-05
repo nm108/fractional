@@ -101,12 +101,13 @@ public class Fractional {
 		
 //		System.out.println("n: "+numerator+"; d: "+denominator);
 		
-		BigInteger multiplier = BigInteger.ONE;
+		boolean negate = false;
+		
 		if (numerator.compareTo(BigInteger.ZERO) < 0) {
-			multiplier = multiplier.multiply(new BigInteger("-1"));
+			negate = !negate;
 		}
 		if (denominator.compareTo(BigInteger.ZERO) < 0) {
-			multiplier = multiplier.multiply(new BigInteger("-1"));
+			negate = !negate;
 		}
 				
 		Factorizator fn = new Factorizator(numerator.abs());
@@ -155,7 +156,9 @@ public class Fractional {
 //		System.out.println(toString());
 		
 		numerator = newNumerator;
-		numerator = numerator.multiply(multiplier);
+		if (negate) {
+			numerator = numerator.negate();	
+		}		
 		denominator = newDenominator;
 		
 	}
