@@ -54,20 +54,7 @@ public class Fractional {
 	}
 	
 	public Fractional subtract(final Fractional f) {
-		if (denominator.equals(BigInteger.ZERO)) {
-			throw new RuntimeException();
-		};		
-		
-		BigInteger d = denominator.multiply(f.denominator);  
-		BigInteger n1 = f.denominator.multiply(numerator);
-		BigInteger n2 = denominator.multiply(f.numerator);
-		
-		BigInteger num = n1.subtract(n2);
-		
-		Fractional result = new Fractional(num, d);
-		result.reduce();
-		
-		return result;
+		return add(new Fractional(f.numerator.negate(), f.denominator));
 	}
 	
 	public Fractional multiply(final Fractional f) {
