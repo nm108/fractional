@@ -163,8 +163,11 @@ public class Fractional {
 		
 	}
 	
+	public double doubleValue() {
+		return numerator.doubleValue() / denominator.doubleValue();
+	}
 	
 	public String toString() {
-		return "n="+numerator+" d="+denominator;
+		return "numerator = "+numerator+" denominator = "+denominator+" doubleValue = "+doubleValue();
 	}	
 }
