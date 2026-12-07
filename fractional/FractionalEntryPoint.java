@@ -18,13 +18,13 @@ public class FractionalEntryPoint {
 			
 			System.out.println("fa1: f1*f2 =    "+fa1+";\nfa2: fa1 / f3 = "+fa2+";\nfa3: fa2^4 =    "+fa3+";\nfa4: fa3-f4 =   "+fa4);
 			
-			
-			
 			// let's check if we avoid error accumulation
 			System.out.println("--");
 			System.out.println("let's check if we avoid error accumulation by using Fractional datatype");
 			System.out.println("we'll multiply initial value of 1 by 1/3 twelve times");
 			System.out.println("then we'll multiply result value by 3 twelve times");
+			System.out.println("final result value after both steps should be: 1");
+			System.out.println();
 			double d1 = (double) 1 / (double) 3;
 			double d2 = (double) 3;
 			Fractional fd1 = new Fractional(BigInteger.ONE, new BigInteger(""+3));
@@ -39,7 +39,7 @@ public class FractionalEntryPoint {
 			}
 			
 			for (int i=0; i<12; i++) {
-				dresult = dresult * (double) d2;
+				dresult = dresult * d2;
 				fresult = fresult.multiply(fd2);
 			}
 			
