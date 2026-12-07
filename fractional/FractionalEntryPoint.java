@@ -16,22 +16,31 @@ public class FractionalEntryPoint {
 			Fractional fa3 = fa2.power(4);
 			Fractional fa4 = fa3.subtract(f4);
 			
-			System.out.println("fa1: "+fa1+";\nfa2: "+fa2+";\nfa3: "+fa3+";\nfa4: "+fa4);
+			System.out.println("fa1: f1*f2 =    "+fa1+";\nfa2: fa1 / f3 = "+fa2+";\nfa3: fa2^4 =    "+fa3+";\nfa4: fa3-f4 =   "+fa4);
 			
-			double d = (double)1 / (double) 3;
-			Fractional fd = new Fractional(BigInteger.ONE, new BigInteger(""+3));
+			
+			
+			// let's check if we avoid error accumulation
+			System.out.println("--");
+			System.out.println("let's check if we avoid error accumulation by using Fractional datatype");
+			System.out.println("we'll multiply initial value of 1 by 1/3 twelve times");
+			System.out.println("then we'll multiply result value by 3 twelve times");
+			double d1 = (double) 1 / (double) 3;
+			double d2 = (double) 3;
+			Fractional fd1 = new Fractional(BigInteger.ONE, new BigInteger(""+3));
+			Fractional fd2 = new Fractional(new BigInteger(""+3), BigInteger.ONE);
 			
 			double dresult = 1;
 			Fractional fresult = new Fractional(BigInteger.ONE, BigInteger.ONE);
 			
-			
-			// let's check if we avoid error accumulation
 			for (int i=0; i<12; i++) {
-				dresult = dresult * d;
-				fresult = fresult.multiply(fd);
-//				System.out.println("for i = "+i);	
-//				System.out.println(" result for operations on double values     = "+dresult);
-//				System.out.println(" result for operations on fractional values = "+fresult.doubleValue());
+				dresult = dresult * d1;
+				fresult = fresult.multiply(fd1);
+			}
+			
+			for (int i=0; i<12; i++) {
+				dresult = dresult * (double) d2;
+				fresult = fresult.multiply(fd2);
 			}
 			
 			System.out.println("result for operations on double values     = "+dresult);
