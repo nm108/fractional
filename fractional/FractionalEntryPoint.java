@@ -4,6 +4,8 @@ import java.math.BigInteger;
 
 public class FractionalEntryPoint {
 
+	
+
 	// entry point.
 	public static void main(String[] args) {
 			Fractional f1 = new Fractional(new BigInteger("1"), new BigInteger(""+3));
@@ -25,6 +27,8 @@ public class FractionalEntryPoint {
 			System.out.println("then we'll multiply result value by 3 twelve times");
 			System.out.println("final result value after both steps should be: 1");
 			System.out.println();
+			
+			final int ITERATIONS = 12;
 			double d1 = (double) 1 / (double) 3;
 			double d2 = (double) 3;
 			Fractional fd1 = new Fractional(BigInteger.ONE, new BigInteger(""+3));
@@ -33,12 +37,12 @@ public class FractionalEntryPoint {
 			double dresult = 1;
 			Fractional fresult = new Fractional(BigInteger.ONE, BigInteger.ONE);
 			
-			for (int i=0; i<12; i++) {
+			for (int i=0; i<ITERATIONS; i++) {
 				dresult = dresult * d1;
 				fresult = fresult.multiply(fd1);
 			}
 			
-			for (int i=0; i<12; i++) {
+			for (int i=0; i<ITERATIONS; i++) {
 				dresult = dresult * d2;
 				fresult = fresult.multiply(fd2);
 			}
@@ -46,5 +50,9 @@ public class FractionalEntryPoint {
 			System.out.println("result for operations on double values     = "+dresult);
 			System.out.println("result for operations on fractional values = "+fresult.doubleValue());
 			System.out.println(" fractional values: "+fresult);
+			
+			System.out.println();
+			System.out.println("try changing iterations constant to 1000 ... ;)");
+			
 	}
 }
