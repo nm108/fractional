@@ -19,6 +19,10 @@ public class Fractional {
 		
 		reduce();
 	}
+	
+	public Fractional(final BigInteger numerator) {
+		this(numerator, BigInteger.ONE);
+	}
 
 	public BigInteger getNumerator() {
 		return numerator;
@@ -87,6 +91,10 @@ public class Fractional {
 		result.reduce();
 		
 		return result;
+	}
+	
+	public Fractional negate() {
+		return new Fractional(numerator.negate(), denominator);
 	}
 	
 	private void reduce() {
