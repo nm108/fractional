@@ -1,5 +1,4 @@
-// WORK IN PROGRESS, UNFINISHED CODE.
-
+/* WORK IN PROGRESS, UNFINISHED CODE. */
 package fractional;
 
 import java.math.BigInteger;
