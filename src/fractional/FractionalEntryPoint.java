@@ -28,7 +28,6 @@ public class FractionalEntryPoint {
 			System.out.println("final result value after both steps should be: 1");
 			System.out.println();
 			
-			
 			final double dthree = (double) 3;
 			final Fractional fthree = new Fractional(new BigInteger(""+3), BigInteger.ONE);
 			
