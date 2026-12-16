@@ -2,7 +2,7 @@ package factorization;
 
 import java.math.BigInteger;
 
-public class FactorizationEntryPoint {
+public class FactorizatorEntryPoint {
 
 	// entry point.
 	public static void main(String[] args) {
