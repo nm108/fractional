@@ -38,8 +38,7 @@ public class FractionalEntryPoint {
 			for (int i=0; i<ITERATIONS; i++) {
 				dresult = dresult / dthree;
 				fresult = fresult.divide(fthree);
-			}
-			
+			}			
 			for (int i=0; i<ITERATIONS; i++) {
 				dresult = dresult * dthree;
 				fresult = fresult.multiply(fthree);
